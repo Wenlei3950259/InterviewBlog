@@ -1,0 +1,47 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  profiles:
+    active: dev   # 默认 dev=H2，零配置开箱即用；切到 test/prod 走 MySQL
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+  sql:
+    init:
+      mode: never  # 由 DataInitializer 通过 JPA 写入示例数据
+
+app:
+  jwt:
+    secret: "ZmFrZS1zZWNyZXQta2V5LWZvci1ibG9nLWFwcC1tdXN0LWJlLTMyLWJ5dGVzLWxvbmctMTIzNDU2"
+    expiration-ms: 86400000
+  cors:
+    allowed-origins: "http://localhost:5173,http://127.0.0.1:5173"
+
+  ai:
+    deepseek:
+      # ⚠️ 请通过环境变量 DEEPSEEK_API_KEY 注入，禁止把真实 Key 提交到 git！
+      #   Windows PowerShell:  $env:DEEPSEEK_API_KEY="sk-xxx"
+      #   Linux / macOS:       export DEEPSEEK_API_KEY=sk-xxx
+      api-key: ${DEEPSEEK_API_KEY:}
+      base-url: https://api.deepseek.com
+      model: deepseek-chat
+      timeout-seconds: 60
+    prompts:
+      CHAT: "你是 G·Code 平台的 AI 助手，帮助开发者解答求职、编程、八股相关问题。回答要简洁、结构化、有重点。代码片段请使用 Markdown 代码块。"
+      INTERVIEW_MOCK: "你是一位资深技术面试官。请基于用户提供的岗位与级别，逐题提问；用户回答后，你给出评分（1-5 星）+ 改进建议，再问下一题。每次只问一题。"
+      RESUME: "你是简历优化专家。请基于 STAR 法则改写用户提供的简历段落，强调成果数据，避免空泛形容词。直接输出改写后的版本，并附 3 条修改要点。"
+      EXPLAIN: "你是一位技术导师，请用清晰的结构（背景 → 原理 → 示例 → 易错点）讲解用户提出的概念或代码。"
+      COMPANY: "你是公司情报分析师，请基于提供的资料从「业务亮点 / 潜在风险 / 适合人群」三个维度做结构化分析，每个维度 2-3 条要点。"
+
+logging:
+  level:
+    org.springframework.security: INFO
+    com.gcode.blog: INFO

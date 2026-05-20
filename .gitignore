@@ -1,0 +1,60 @@
+# ===== Node / Vite =====
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# ===== Java / Maven =====
+target/
+*.class
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+HELP.md
+.mvn/wrapper/maven-wrapper.jar
+**/dependency-reduced-pom.xml
+
+# ===== IDE =====
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.project
+.classpath
+.settings/
+.factorypath
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ===== Logs =====
+*.log
+logs/
+*.log.*
+
+# ===== Env / Secrets =====
+# 别把真实密钥提交进去！如果以后用环境变量文件，请放本地
+.env
+.env.local
+.env.*.local
+application-local.yml
+secrets/
+
+# ===== Spring Boot 运行时 =====
+*.pid
+spring.log
+HELP.md
+
+# ===== Misc =====
+*.bak
+*.swp
+*.swo
+.codebuddy/
